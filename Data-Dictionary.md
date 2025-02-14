@@ -1,5 +1,3 @@
-# Data Dictionary
-
 ## VALID_DECKS
 
 | Column Name    | Data Type        | Description |
