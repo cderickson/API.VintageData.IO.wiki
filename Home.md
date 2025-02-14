@@ -1,4 +1,4 @@
-# Vintage MTGO Metagame ETL
+# MTGO Vintage Metagame Data
 
 ## Overview
 
