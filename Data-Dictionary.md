@@ -43,18 +43,6 @@
 
 ---
 
-## EVENT_STANDINGS
-
-| Column Name   | Data Type  | Description |
-|--------------|-----------|-------------|
-| EVENT_ID     | BIGINT    | Unique event identifier. |
-| P1          | VARCHAR(30) | Player 1 Username. |
-| BYES          | INT | Total byes received during event. |
-| EVENT_RANK  | INT       | Final standing/rank in the event. |
-| PROC_DT     | TIMESTAMP | Time at which record was processed. |
-
----
-
 ## MATCH_REJECTIONS
 
 | Column Name      | Data Type  | Description |
@@ -75,6 +63,18 @@
 | PROC_DT       | TIMESTAMP | Time at which record was processed. |
 | REJ_TYPE       | VARCHAR(1) | Type of rejection. (W = Warning, E = Error) |
 | MATCH_REJ_TEXT | VARCHAR(30) | Rejection reason text. |
+
+---
+
+## EVENT_STANDINGS
+
+| Column Name   | Data Type  | Description |
+|--------------|-----------|-------------|
+| EVENT_ID     | BIGINT    | Unique event identifier. |
+| P1          | VARCHAR(30) | Player 1 Username. |
+| BYES          | INT | Total byes received during event. |
+| EVENT_RANK  | INT       | Final standing/rank in the event. |
+| PROC_DT     | TIMESTAMP | Time at which record was processed. |
 
 ---
 
