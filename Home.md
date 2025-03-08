@@ -17,7 +17,9 @@ The ETL code is stored as a Python script and scheduled to run weekly using **cr
 
 This project is deployed in **AWS** using an **EC2 instance** and **Amazon RDS** (**PostgreSQL**) database.
 
-Google Sheets → Python ETL Script (EC2) → PostgreSQL (RDS) → REST API (EC2, Flask) → Nginx & Gunicorn → Users
+<p align="center">
+<img src="https://github.com/cderickson/API.VintageData.IO/blob/main/arch.jpg?raw=true">
+</p>
 
 ## Data Source
 
@@ -29,9 +31,9 @@ The data is loaded into a **PostgreSQL** database with the following tables:
 
 - **EVENTS**: Captures individual tournament events.
 - **EVENT_REJECTIONS**: Tracks rejected events and reason text.
+- **MATCHES**: Stores match results, player deck IDs, and outcomes.
 - **EVENT_STANDINGS**: Returns the final standings and player ranks of an event.
 - **RANK_REJECTIONS**: Tracks rejections event standings records and reason text.
-- **MATCHES**: Stores match results, player deck IDs, and outcomes.
 - **MATCH_REJECTIONS**: Tracks rejected matches and reason text.
 - **VALID_DECKS**: Classification table storing valid deck archetypes.
 - **VALID_EVENT_TYPES**: Classification table containing valid event type names.
@@ -40,6 +42,10 @@ The data is loaded into a **PostgreSQL** database with the following tables:
 
 See [**Data Dictionary**](https://github.com/cderickson/Vintage-Metagame-API/wiki/Data-Dictionary) for feature definitions.
 
+<p align="center">
+<img src="https://github.com/cderickson/API.VintageData.IO/blob/main/erd.jpg?raw=true">
+</p>
+
 ## **API Deployment**
 
 A **REST API** was developed using **Flask** and deployed using an **EC2 instance**, which is configured to serve requests through **Nginx** and **Gunicorn**. The API provides HTTP endpoints for querying processed match results and event data.
@@ -47,7 +53,3 @@ A **REST API** was developed using **Flask** and deployed using an **EC2 instanc
 See [**API Documentation**](https://github.com/cderickson/MTGO-Vintage-Metagame-Data/wiki/API-Documentation) for API Endpoint usage instructions.
 
 <br>
-
-<p align="center">
-<img src="https://github.com/cderickson/MTGO-Vintage-Metagame-Data/blob/main/api.png?raw=true">
-</p>
