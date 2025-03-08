@@ -29,6 +29,8 @@ The data is loaded into a **PostgreSQL** database with the following tables:
 
 - **EVENTS**: Captures individual tournament events.
 - **EVENT_REJECTIONS**: Tracks rejected events and reason text.
+- **EVENT_STANDINGS**: Returns the final standings and player ranks of an event.
+- **RANK_REJECTIONS**: Tracks rejections event standings records and reason text.
 - **MATCHES**: Stores match results, player deck IDs, and outcomes.
 - **MATCH_REJECTIONS**: Tracks rejected matches and reason text.
 - **VALID_DECKS**: Classification table storing valid deck archetypes.
