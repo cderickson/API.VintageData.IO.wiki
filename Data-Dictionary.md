@@ -28,7 +28,7 @@
 
 | Column Name   | Data Type  | Description |
 |--------------|-----------|-------------|
-| MATCH_ID     | BIGINT    | Unique match identifier |
+| MATCH_ID     | BIGINT    | Unique match identifier. |
 | P1          | VARCHAR(30) | Player 1 Username. |
 | P2          | VARCHAR(30) | Player 2 Username. |
 | P1_WINS     | INT       | Number of game wins by Player 1. |
@@ -39,6 +39,18 @@
 | P1_NOTE     | VARCHAR(100) | Additional Notes for Player 1. |
 | P2_NOTE     | VARCHAR(100) | Additional Notes for Player 2. |
 | EVENT_ID    | BIGINT    | Identifier referencing event information from EVENTS. |
+| PROC_DT     | TIMESTAMP | Time at which record was processed. |
+
+---
+
+## EVENT_STANDINGS
+
+| Column Name   | Data Type  | Description |
+|--------------|-----------|-------------|
+| EVENT_ID     | BIGINT    | Unique event identifier. |
+| P1          | VARCHAR(30) | Player 1 Username. |
+| BYES          | INT | Total byes received during event. |
+| EVENT_RANK  | INT       | Final standing/rank in the event. |
 | PROC_DT     | TIMESTAMP | Time at which record was processed. |
 
 ---
@@ -63,6 +75,22 @@
 | PROC_DT       | TIMESTAMP | Time at which record was processed. |
 | REJ_TYPE       | VARCHAR(1) | Type of rejection. (W = Warning, E = Error) |
 | MATCH_REJ_TEXT | VARCHAR(30) | Rejection reason text. |
+
+---
+
+## RANK_REJECTIONS
+
+| Column Name   | Data Type  | Description |
+|--------------|-----------|-------------|
+| EV_STD_REJ_ID| BIGINT    | Unique rejection identifier. |
+| LOAD_RPT_ID  | BIGINT    | Unique load report identifier. |
+| EVENT_ID     | BIGINT    | Unique event identifier. |
+| P1          | VARCHAR(30) | Player 1 Username. |
+| BYES          | INT | Total byes received during event. |
+| EVENT_RANK  | INT       | Final standing/rank in the event. |
+| PROC_DT     | TIMESTAMP | Time at which record was processed. |
+| REJ_TYPE       | VARCHAR(1) | Type of rejection. (W = Warning, E = Error) |
+| RANK_REJ_TEXT | VARCHAR(30) | Rejection reason text. |
 
 ---
 
