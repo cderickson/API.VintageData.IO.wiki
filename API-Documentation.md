@@ -58,11 +58,30 @@ Retrieves all events. Returns event details and total number of players per even
 ## GET /events/{event_id}/
 Retrieves event details by **event_id**.
 
-URL Parameter(s):
+**URL Parameter(s):**
 
     event_id (integer, required): The ID of the event.
 
-### GET /events/player/{P1}/
+## GET /events/{event_id}/standings/
+Retrieves event standings by **event_id**.
+
+**URL Parameter(s):**
+
+    event_id (integer, required): The ID of the event.
+
+**Query Parameter(s):**
+
+    rank (integer, optional): Search for a player of a specific rank. Default: 0 (full standings).
+
+## GET /events/{event_id}/player/{P1}/
+Retrieves event rank and record for a specific player (**P1**) by **event_id**.
+
+**URL Parameter(s):**
+
+    event_id (integer, required): The ID of the event.
+    P1 (string, required): Player identifier.
+
+## GET /events/player/{P1}/
 Retrieves events played by a specific player (**P1**). Returns a JSON object containing event details, deck details, and win-loss record.
 
 **URL Parameter(s):**
