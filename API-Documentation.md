@@ -1,68 +1,162 @@
-# API.VintageData.IO
-
 ## Overview
 
-This project is an ETL (Extract, Transform, Load) pipeline designed to process match results for Vintage tournaments on Magic Online (MTGO).
+The **<u>Vintage Data API</u>** provides endpoints to retrieve match and event data from the MTGO Vintage Metagame dataset.
 
-## Process
+- Requests are limited to **100 per minute**.
+- No authentication is required.
 
-- **<ins>Extract</ins>** data from a publicly maintained Google Sheet.
-- **<ins>Clean & Transform</ins>** tournament results, matchups, and deck information.
-- **<ins>Load</ins>** structured data into a PostgreSQL database.
-- **<ins>Deploy</ins>** a public REST API for querying match results and event information.
+**http://api.vintagedata.io/**
 
-The ETL code is stored as a Python script and scheduled to run weekly using **cron** on an **EC2 instance**. The script pulls data from a public Google Sheet, cleans and transforms it, and then loads it into a **PostgreSQL** database hosted on **Amazon RDS**.
+## GET /
+Redirects to the GitHub repository.
 
-## Architecture
+## GET /matches/
+Retrieves raw match data.
 
-This project is deployed in **AWS** using an **EC2 instance** and **Amazon RDS** (**PostgreSQL**) database.
+**Query Parameter(s):**
 
-<p align="center">
-<img src="https://github.com/cderickson/API.VintageData.IO/blob/main/arch.jpg?raw=true">
-</p>
+    - start (string, optional): Start date (YYYY-MM-DD). Default: 2024-08-25.
+    - end (string, optional): End date (YYYY-MM-DD). Default: Current Date.
+    - page (integer, optional): Page number. Default: 1.  
 
-## Data Source
+## GET /matches/{match_id}/
+Retrieves a specific match by its **match_id**.  
 
-[**Google Sheet Link**](https://docs.google.com/spreadsheets/d/1wxR3iYna86qrdViwHjUPzHuw6bCNeMLb72M25hpUHYk/edit?gid=1611466830#gid=1611466830): Community-collated tournament results, matchups, and deck archetypes.
+**URL Parameter(s):**
 
-## Database Schema
+    - match_id (integer, required): Match ID. 
 
-The data is loaded into a **PostgreSQL** database with the following tables:
+## GET /matches/player/{player_id}/
+Retrieves all matches involving a specific player.
 
-- **EVENTS**: Captures individual tournament events.
-- **EVENT_REJECTIONS**: Tracks rejected events and reason text.
-- **MATCHES**: Stores match results, player deck IDs, and outcomes.
-- **MATCH_REJECTIONS**: Tracks rejected matches and reason text.
-- **EVENT_STANDINGS**: Returns the final standings and player ranks of an event.
-- **RANK_REJECTIONS**: Tracks rejections event standings records and reason text.
-- **VALID_DECKS**: Classification table storing valid deck archetypes.
-- **VALID_EVENT_TYPES**: Classification table containing valid event type names.
-- **LOAD_REPORTS**: Logs ETL process execution details.
-- **API_LOGGING_STATS**: Logs API endpoint usage statistics.
+**URL Parameter(s):**
 
-See [**Data Dictionary**](https://github.com/cderickson/Vintage-Metagame-API/wiki/Data-Dictionary) for feature definitions.
+    - player_id (string, required): Player identifier.  
 
-<p align="center">
-<img src="https://github.com/cderickson/API.VintageData.IO/blob/main/erd.jpg?raw=true">
-</p>
+**Query Parameter(s):**
 
-## **API Deployment**
+    - start (string, optional): Start date (YYYY-MM-DD). Default: 2024-08-25.
+    - end (string, optional): End date (YYYY-MM-DD). Default: Current Date.
+    - page (integer, optional): Page number. Default: 1.  
 
-A **REST API** was developed using **Flask** and deployed using an **EC2 instance**, which is configured to serve requests through **Nginx** and **Gunicorn**. The API provides HTTP endpoints for querying processed match results and event data.
+## GET /matches/event/{event_id}/
+Retrieves all matches from a specific event.  
 
-See [**API Documentation**](https://github.com/cderickson/MTGO-Vintage-Metagame-Data/wiki/API-Documentation) for API Endpoint usage instructions.
+**URL Parameter(s):**
 
-## Dashboard
+  - event_id (integer, required): Event ID. 
 
-This [**Power BI dashboard**](https://cderickson.io/vintage-data/dashboard/) provides insights into the online Vintage metagame using our processed data. It includes:
+## GET /events/
+Retrieves all events. Returns event details and total number of players per event.
 
-- **Overall Metagame Trends** – High-level analysis of deck popularity and performance.
-- **Event Explorer** – Detailed view of individual tournament results.
-- **Player Leaderboard** – Rankings based on player performance across events.
-- **Deck Matchup Heatmap** – Visualization of win rates between different deck archetypes.
+**Query Parameter(s):**
 
-<p align="center">
-<img src="https://github.com/cderickson/API.VintageData.IO/blob/main/powerbi.jpg?raw=true">
-</p>
+    - start (string, optional): Start date (YYYY-MM-DD). Default: 2024-08-25.
+    - end (string, optional): End date (YYYY-MM-DD). Default: Current Date.
+    - page (integer, optional): Page number. Default: 1.  
 
-<br>
+## GET /events/{event_id}/
+Retrieves event details by **event_id**.
+
+**URL Parameter(s):**
+
+    event_id (integer, required): The ID of the event.
+
+## GET /events/{event_id}/standings/
+Retrieves event standings by **event_id**.
+
+**URL Parameter(s):**
+
+    event_id (integer, required): The ID of the event.
+
+**Query Parameter(s):**
+
+    rank (integer, optional): Search for a player of a specific rank. Default: 0 (full standings).
+
+## GET /events/{event_id}/player/{P1}/
+Retrieves event rank and record for a specific player (**P1**) by **event_id**.
+
+**URL Parameter(s):**
+
+    event_id (integer, required): The ID of the event.
+    P1 (string, required): Player identifier.
+
+## GET /events/player/{P1}/
+Retrieves events played by a specific player (**P1**). Returns a JSON object containing event details, deck details, and win-loss record.
+
+**URL Parameter(s):**
+
+    P1 (string, required): Player identifier.
+
+**Query Parameter(s):**
+
+    start (string, optional): Start date (YYYY-MM-DD). Default: 2024-08-25.
+    end (string, optional): End date (YYYY-MM-DD). Default: Tomorrow.
+    page (integer, optional): Page number for pagination. Default: 1.
+
+## GET /decks/
+Retrieves a list of all valid decks.
+
+## GET /decks/{deck_id}/
+Retrieves details of a specific deck by **deck_id**.
+
+**URL Parameter(s):**
+
+    deck_id (integer, required): The ID of the deck.
+
+## GET /event-types/
+Retrieves a list of valid event types (e.g. Challenge, Showcase, etc.).
+
+## GET /event-types/{event_type_id}/
+Retrieves details of a specific event type by event_type_id.
+
+**URL Parameter(s):**
+
+    event_type_id (integer, required): The ID of the event type.
+
+## GET /load-reports/
+Retrieves a list of all load reports. Load Reports contain statistics such as matches deleted, matches processed, matches skipped, etc. Matches are processed weekly on Sundays at 2am PST.
+
+## GET /load-reports/{load_rpt_id}/
+Retrieves a specific load report using **load_rpt_id**.
+
+**URL Parameter(s):**
+
+    load_rpt_id (integer, required): The ID of the load report.
+
+## GET /event-rejections/
+Retrieves a list of all event rejections. **Event Rejections** will contain the post-processed event data along with a **Rejection Type** and **Rejection Reason Text**.
+
+## GET /event-rejections/{load_rpt_id}/
+Retrieves event rejections for a specific **load_rpt_id**.
+
+**URL Parameter(s):**
+
+    load_rpt_id (integer, required): The ID of the load report.
+
+## GET /match-rejections/
+
+Retrieves a list of all match rejections. **Match Rejections** will contain the post-processed event data along with a **Rejection Type** and **Rejection Reason Text**.
+
+## GET /match-rejections/{load_rpt_id}/
+Retrieves match rejections for a specific **load_rpt_id**.
+
+**URL Parameter(s):**
+
+    load_rpt_id (integer, required): The ID of the load report.
+
+## Logging & Monitoring
+All requests are logged and inserted into the "API_LOGGING_STATS" table to track API Endpoint usage statistics. See Data Dictionary for more information.
+
+## Error Handling
+- `400 Bad Request`: Invalid query parameters.
+- `404 Not Found`: Requested resource does not exist.
+- `500 Internal Server Error`: Unexpected server error.
+
+## Example Requests
+### Get Matches
+```sh
+curl -X GET "https://api.vintagedata.io/matches/?start=2024-08-25&end=2024-10-30&page=1"
+curl -X GET "https://api.vintagedata.io/events/?start=2024-08-25&end=2024-10-30&page=1"
+curl -X GET "https://api.vintagedata.io/events/player/IamActuallyLvL1/"
+curl -X GET "https://api.vintagedata.io/load-reports/"
